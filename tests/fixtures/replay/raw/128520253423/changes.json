@@ -1,0 +1,14 @@
+{
+ "kind": "commit",
+ "message": "fix: UI: query tree view sends each leaf node's query twice\n\nSigned-off-by: wangshun <[REDACTED_EMAIL]>",
+ "total_files": 1,
+ "files": [
+  {
+   "filename": "web/ui/mantine-ui/src/pages/query/TreeNode.tsx",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -2,6 +2,7 @@ import {\n   FC,\n   useCallback,\n   useEffect,\n+  useId,\n   useLayoutEffect,\n   useMemo,\n   useRef,\n@@ -30,7 +31,6 @@ import serializeNode from \"../../promql/serialize\";\n import { IconPointFilled } from \"@tabler/icons-react\";\n import classes from \"./TreeNode.module.css\";\n import clsx from \"clsx\";\n-import { useId } from \"@mantine/hooks\";\n import { functionSignatures } from \"../../promql/functionSignatures\";\n \n const nodeIndent = 20;"
+  }
+ ]
+}

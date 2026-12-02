@@ -1,0 +1,11 @@
+{
+ "run_name": "Check documentation build",
+ "display_title": "Prevent quadratic runtime for overlap check at large overload counts",
+ "run_attempt": 1,
+ "jobs": [
+  {
+   "name": "docs",
+   "conclusion": "failure"
+  }
+ ]
+}

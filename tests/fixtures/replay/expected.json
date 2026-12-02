@@ -1,0 +1,480 @@
+{
+ "b1": {
+  "source": "results/20261108-041559-b1-dev-fix-r0.json",
+  "run_id": "20261108-041559-b1-dev-fix-r0",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "v2",
+  "outcomes": {
+   "apache/kafka/jobs/127754729796": {
+    "result": {
+     "failure_type": "ci_infra_or_config",
+     "cause_class": "ci_config",
+     "root_cause": "The Setup Gradle step failed before any build ran because the workflow uses gradle/actions/setup-gradle, which is not on the apache/kafka Actions allowlist, so GitHub refused to download it. The later upload-artifact warning (no reports found) is fallout from the job stopping early, not the root cause. The fix belongs in the workflow or org Actions policy, not in the code under test.",
+     "evidence": [
+      {
+       "job_id": 127754729796,
+       "line": 158,
+       "text": "The action gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 is not allowed in apache/kafka"
+      },
+      {
+       "job_id": 127754729796,
+       "line": 157,
+       "text": "Getting action download info"
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Replace gradle/actions/setup-gradle with an allowed setup method (or use the repo's existing Gradle setup), or ask an apache/kafka org admin to add the action to the Actions allowlist, then re-run the API Checker Java 25 job.",
+     "confidence": 0.9
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 2,
+    "evidence_valid": 2,
+    "input_tokens": 4,
+    "output_tokens": 941,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4214,
+    "cost_usd": 0.000998
+   },
+   "eslint/eslint/jobs/127421663888": {
+    "result": {
+     "failure_type": "test_assertion",
+     "cause_class": "regression",
+     "root_cause": "The Test (ubuntu-latest, 26.x) job failed when mocha ran the unit tests, with an exception thrown from tests/_utils/index.js:55 because addFile is not a function. The PR bumps fs-teardown to ^0.3.0, and the test helper appears to call an fs-teardown API that the new version no longer provides. The breakage is therefore introduced by this dependency update rather than by an unrelated test.",
+     "evidence": [
+      {
+       "job_id": 127421663888,
+       "line": 193,
+       "text": "Exception during run: TypeError: addFile is not a function"
+      },
+      {
+       "job_id": 127421663888,
+       "line": 194,
+       "text": "at /home/runner/work/eslint/eslint/tests/_utils/index.js:55:4"
+      },
+      {
+       "job_id": 127421663888,
+       "line": 276,
+       "text": "##[error]Process completed with exit code 1."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Check the fs-teardown 0.3.0 changelog for the removed or renamed addFile API, then either update tests/_utils/index.js to the new API or pin fs-teardown back to the previous 0.2.x release until the helper is migrated.",
+     "confidence": 0.6
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 4,
+    "output_tokens": 1159,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 5063,
+    "cost_usd": 0.001213
+   },
+   "gin-gonic/gin/jobs/128333494725": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "unknown",
+     "root_cause": "The Trivy Security Scan step ('Run Trivy scanner') in the entrypoint.sh run exited with code 1, which is a security-scanner gate failure rather than a test or build failure. The excerpt omits the scanner output between lines 710 and 812, so the actual finding or error that caused the non-zero exit is not visible, and the only visible Trivy output is a version-check notice.",
+     "evidence": [
+      {
+       "job_id": 128333494725,
+       "line": 815,
+       "text": "##[error]Process completed with exit code 1."
+      },
+      {
+       "job_id": 128333494725,
+       "line": 813,
+       "text": "To suppress version checks, run Trivy scans with the --skip-version-check flag"
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Open the full, untruncated log for lines 710-812 of job 128333494725 to read the Trivy findings or error message, and decide whether the exit comes from reported vulnerabilities (then check whether this PR touches dependencies) or from a scanner/version-check/DB download failure (then rerun the job).",
+     "confidence": 0.35
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 2,
+    "evidence_valid": 2,
+    "input_tokens": 4,
+    "output_tokens": 1018,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 7065,
+    "cost_usd": 0.001393
+   },
+   "prometheus/prometheus/jobs/128520253423": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "unknown",
+     "root_cause": "The 'Check release notes' job failed at its script step because the PR description has no release-notes block, so the script reported it as empty or not found. The PR description (the env var PR_DESCRIPTION) only contains 'Fixes #20325' and a verification note, so the gate is a PR-policy check rather than a code or test failure. The fix is in the PR description, not the source.",
+     "evidence": [
+      {
+       "job_id": 128520253423,
+       "line": 170,
+       "text": "Error: release-notes block empty or not found, see template at https://github.com/prometheus/prometheus/blob/main/.github/PULL_REQUEST_TEMPLATE.md?plain=1"
+      },
+      {
+       "job_id": 128520253423,
+       "line": 164,
+       "text": "PR_DESCRIPTION: Fixes #20325"
+      },
+      {
+       "job_id": 128520253423,
+       "line": 171,
+       "text": "##[error]Process completed with exit code 1."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Edit the PR description to add the release-notes block as described in .github/PULL_REQUEST_TEMPLATE.md, then re-run the 'check' job; do not change the code or the workflow.",
+     "confidence": 0.8
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 4,
+    "output_tokens": 1128,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4333,
+    "cost_usd": 0.001106
+   },
+   "python/mypy/jobs/128333060491": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "regression",
+     "root_cause": "The 'docs' job failed in the Test step when sphinx-build ran with -W, which turns warnings into errors. Sphinx reported 1 warning, but the warning text itself falls in the omitted part of the log, so the specific page and message are not visible. The most likely source is documentation touched by the new error code in this PR, though that link is inferred rather than shown in the log.",
+     "evidence": [
+      {
+       "job_id": 128333060491,
+       "line": 371,
+       "text": "build finished with problems, 1 warning (with warnings treated as errors)."
+      },
+      {
+       "job_id": 128333060491,
+       "line": 372,
+       "text": "sphinx-build -n -d /home/runner/work/mypy/mypy/.tox/docs_doctree docs/source"
+      },
+      {
+       "job_id": 128333060491,
+       "line": 373,
+       "text": "docs: FAIL code 1 (9.38=setup[0.25]+cmd[9.13] seconds)"
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Open the full log around the omitted lines (roughly 240-333) to read the exact Sphinx warning, then fix the docs reference or error-code documentation the PR introduced and rerun the docs tox env locally with 'tox run -e docs'.",
+     "confidence": 0.55
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 4,
+    "output_tokens": 1037,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4244,
+    "cost_usd": 0.001049
+   },
+   "vitejs/vite/jobs/128437640991": {
+    "result": {
+     "failure_type": "test_assertion",
+     "cause_class": "flaky",
+     "root_cause": "The Linux 'Test serve' step failed on one Playwright HMR test in playground/hmr-full-bundle-mode, which polled '.dead-accept' expecting 'dead-accept' but the page kept showing 'dead-accept-updated' until the matcher timed out. The change only touches Windows net use logic, so it is unlikely to be the cause, and the stale-state mismatch suggests shared playground state or update ordering rather than the PR. Other jobs' results were not provided, so this is not confirmed.",
+     "evidence": [
+      {
+       "job_id": 128437640991,
+       "line": 538,
+       "text": " FAIL  playground/hmr-full-bundle-mode/__tests__/hmr-full-bundle-mode.spec.ts > never-executed accept falls back to a full reload"
+      },
+      {
+       "job_id": 128437640991,
+       "line": 539,
+       "text": "AssertionError: expected 'dead-accept-updated' to be 'dead-accept' // Object.is equality"
+      },
+      {
+       "job_id": 128437640991,
+       "line": 552,
+       "text": "Caused by: Error: Matcher did not succeed in time."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Re-run the failed job once to check whether the failure reproduces; if it does, inspect the hmr-full-bundle-mode spec and its fixture for state shared with other tests or an unexpected file edit that triggers the '-updated' text.",
+     "confidence": 0.5
+    },
+    "errors": [],
+    "steps": 1,
+    "tool_calls": [],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 4,
+    "output_tokens": 1157,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 4867,
+    "cost_usd": 0.001187
+   }
+  }
+ },
+ "b2": {
+  "source": "results/20261108-041617-b2-dev-fix-r0.json",
+  "run_id": "20261108-041617-b2-dev-fix-r0",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "v2",
+  "outcomes": {
+   "apache/kafka/jobs/127754729796": {
+    "result": {
+     "failure_type": "ci_infra_or_config",
+     "cause_class": "ci_config",
+     "root_cause": "The 'Setup Gradle' step in job 'build / API Checker Java 25' failed because the workflow uses gradle/actions/setup-gradle, which apache/kafka's enterprise action policy does not allow, so the runner refused to download it. The PR only adds two assertions to clients/src/test/java/org/apache/kafka/common/utils/BytesTest.java and does not touch the workflow or the policy, so the change did not cause this. No earlier runs were found to confirm this job was green before.",
+     "evidence": [
+      {
+       "job_id": 127754729796,
+       "line": 158,
+       "text": "The action gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 is not allowed in apache/kafka"
+      },
+      {
+       "job_id": 127754729796,
+       "line": 157,
+       "text": "Getting action download info"
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Check the apache/kafka Actions policy allowlist (org or repo settings) and either add gradle/actions/setup-gradle to it or change the workflow to use an allowed Gradle setup method, then re-run the job. Also confirm the other Gradle jobs in run 42175425676 hit the same error.",
+     "confidence": 0.7
+    },
+    "errors": [],
+    "steps": 4,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt",
+     "get_run_history",
+     "get_change_summary"
+    ],
+    "repaired": false,
+    "evidence_total": 2,
+    "evidence_valid": 2,
+    "input_tokens": 16,
+    "output_tokens": 1701,
+    "cache_read_tokens": 16734,
+    "cache_write_tokens": 7181,
+    "cost_usd": 0.001917
+   },
+   "eslint/eslint/jobs/127421663888": {
+    "result": {
+     "failure_type": "test_assertion",
+     "cause_class": "regression",
+     "root_cause": "The PR bumps fs-teardown from ^0.1.3 to ^0.3.0 in package.json, and the mocha run in tests/_utils/index.js (createCustomTeardown, called from tests/lib/eslint/eslint.js) then calls addFile, which the new version does not provide, so the suite aborts with TypeError: addFile is not a function. The job log shows only this one error, and the earlier main-branch runs were green, so the dependency bump is the likely cause. The log does not show fs-teardown's 0.3.0 API, so the exact API change is inferred from the error rather than confirmed.",
+     "evidence": [
+      {
+       "job_id": 127421663888,
+       "line": 193,
+       "text": "Exception during run: TypeError: addFile is not a function"
+      },
+      {
+       "job_id": 127421663888,
+       "line": 196,
+       "text": "at createCustomTeardown (/home/runner/work/eslint/eslint/tests/_utils/index.js:54:25)"
+      },
+      {
+       "job_id": 127421663888,
+       "line": 233,
+       "text": "Exception during run: TypeError: addFile is not a function"
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Check the fs-teardown 0.3.0 changelog or source for the replacement of addFile. Then either update tests/_utils/index.js to the new API or keep fs-teardown on ^0.1.x until the tests are migrated, and rerun the Test (ubuntu-latest, 26.x) job.",
+     "confidence": 0.8
+    },
+    "errors": [],
+    "steps": 3,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt",
+     "get_change_summary",
+     "get_run_history",
+     "read_log_lines"
+    ],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 12,
+    "output_tokens": 1204,
+    "cache_read_tokens": 10968,
+    "cache_write_tokens": 8682,
+    "cost_usd": 0.001798
+   },
+   "gin-gonic/gin/jobs/128333494725": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "environment",
+     "root_cause": "The Trivy Security Scan job failed at the 'Run Trivy scanner (table output for logs)' step because Trivy reported 7 vulnerabilities (2 HIGH, 5 MEDIUM) in go.mod, all in golang.org/x/net v0.57.0, with fixed version 0.62.0, and the action exits 1 on findings. The reported vulnerabilities are in an existing dependency rather than the logger change under test, and I did not verify that go.mod was untouched by the PR. The likely cause is newly published advisories against a pinned dependency, so the fix is to bump golang.org/x/net to 0.62.0 or later.",
+     "evidence": [
+      {
+       "job_id": 128333494725,
+       "line": 772,
+       "text": "Total: 7 (MEDIUM: 5, HIGH: 2, CRITICAL: 0)"
+      },
+      {
+       "job_id": 128333494725,
+       "line": 815,
+       "text": "##[error]Process completed with exit code 1."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Check whether go.mod/go.sum changed in this PR (it should not for a logger-only commit). Then bump golang.org/x/net to 0.62.0 or later with go get and go mod tidy, or add a reviewed Trivy ignore entry for the four CVEs if the bump is not possible.",
+     "confidence": 0.6
+    },
+    "errors": [],
+    "steps": 4,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt",
+     "search_log",
+     "read_log_lines"
+    ],
+    "repaired": false,
+    "evidence_total": 2,
+    "evidence_valid": 2,
+    "input_tokens": 16,
+    "output_tokens": 1541,
+    "cache_read_tokens": 28658,
+    "cache_write_tokens": 18300,
+    "cost_usd": 0.003346
+   },
+   "prometheus/prometheus/jobs/128520253423": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "unknown",
+     "root_cause": "The 'check' job in the 'Check release notes' workflow failed at the step that runs scripts/check_release_notes.sh against the PR description. The script reported that the release-notes block was empty or missing, because the PR body only says 'Fixes #20325' and has no release-notes section. This is a PR-policy gate doing its job, and the fix is to edit the PR description, not the code; the log does not show a code regression.",
+     "evidence": [
+      {
+       "job_id": 128520253423,
+       "line": 164,
+       "text": "PR_DESCRIPTION: Fixes #20325"
+      },
+      {
+       "job_id": 128520253423,
+       "line": 170,
+       "text": "Error: release-notes block empty or not found, see template at https://github.com/prometheus/prometheus/blob/main/.github/PULL_REQUEST_TEMPLATE.md?plain=1"
+      },
+      {
+       "job_id": 128520253423,
+       "line": 171,
+       "text": "##[error]Process completed with exit code 1."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Ask the PR author to add a release-notes block per .github/PULL_REQUEST_TEMPLATE.md to the PR description (for example a 'Release notes' section with a NONE entry if no note is needed), then re-run the 'check' job. Do not change the workflow or script.",
+     "confidence": 0.8
+    },
+    "errors": [],
+    "steps": 2,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt"
+    ],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 8,
+    "output_tokens": 1100,
+    "cache_read_tokens": 3938,
+    "cache_write_tokens": 6308,
+    "cost_usd": 0.001379
+   },
+   "python/mypy/jobs/128333060491": {
+    "result": {
+     "failure_type": "lint_failure",
+     "cause_class": "regression",
+     "root_cause": "The docs job runs sphinx-build with -W, so the warning is fatal. The new heading \"Checks skipped for performance reasons [performance-limit]\" added to docs/source/error_code_list.rst by this commit has an underline one character shorter than the title (the title is 58 characters), which triggers \"Title underline too short\" at error_code_list.rst:1392.",
+     "evidence": [
+      {
+       "job_id": 128333060491,
+       "line": 312,
+       "text": "/home/runner/work/mypy/mypy/docs/source/error_code_list.rst:1392: WARNING: Title underline too short."
+      },
+      {
+       "job_id": 128333060491,
+       "line": 371,
+       "text": "build finished with problems, 1 warning (with warnings treated as errors)."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "In docs/source/error_code_list.rst, lengthen the underline under the 'Checks skipped for performance reasons [performance-limit]' heading to at least 58 dashes, then rerun the docs tox env locally with sphinx-build -W to confirm it builds cleanly.",
+     "confidence": 0.93
+    },
+    "errors": [],
+    "steps": 3,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt",
+     "search_log",
+     "get_change_summary"
+    ],
+    "repaired": false,
+    "evidence_total": 2,
+    "evidence_valid": 2,
+    "input_tokens": 12,
+    "output_tokens": 927,
+    "cache_read_tokens": 9254,
+    "cache_write_tokens": 8603,
+    "cost_usd": 0.001633
+   },
+   "vitejs/vite/jobs/128437640991": {
+    "result": {
+     "failure_type": "test_assertion",
+     "cause_class": "flaky",
+     "root_cause": "The 'Test serve' step failed on the Ubuntu node-22 job because one playground HMR test, 'never-executed accept falls back to a full reload' in hmr-full-bundle-mode.spec.ts, asserted 'dead-accept' but saw 'dead-accept-updated' after its matcher timed out. The only changed file is packages/vite/src/node/utils.ts, which edits the Windows-only safeRealpathSync path and does not touch HMR, and this job had not failed in any earlier run, so the timing-dependent HMR test is more likely the cause than the change; this is inferred from the diff and history rather than confirmed by rerunning.",
+     "evidence": [
+      {
+       "job_id": 128437640991,
+       "line": 538,
+       "text": "FAIL  playground/hmr-full-bundle-mode/__tests__/hmr-full-bundle-mode.spec.ts > never-executed accept falls back to a full reload"
+      },
+      {
+       "job_id": 128437640991,
+       "line": 539,
+       "text": "AssertionError: expected 'dead-accept-updated' to be 'dead-accept' // Object.is equality"
+      },
+      {
+       "job_id": 128437640991,
+       "line": 552,
+       "text": "Caused by: Error: Matcher did not succeed in time."
+      }
+     ],
+     "similar_cases": [],
+     "next_step": "Rerun the failed 'Build&Test: node-22, ubuntu-latest' job once; if it passes, quarantine or add a wait/retry to the hmr-full-bundle-mode 'never-executed accept' test. If it fails again, inspect that test's expectations against the HMR update flow, since the Windows-only utils.ts change is unlikely to be the cause.",
+     "confidence": 0.6
+    },
+    "errors": [],
+    "steps": 3,
+    "tool_calls": [
+     "get_run_overview",
+     "get_log_excerpt",
+     "get_change_summary",
+     "get_run_history"
+    ],
+    "repaired": false,
+    "evidence_total": 3,
+    "evidence_valid": 3,
+    "input_tokens": 12,
+    "output_tokens": 1422,
+    "cache_read_tokens": 10119,
+    "cache_write_tokens": 7642,
+    "cost_usd": 0.001769
+   }
+  }
+ }
+}

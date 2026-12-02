@@ -1,0 +1,59 @@
+{
+ "run_name": "CI",
+ "display_title": "KAFKA-20834: Add toString test coverage for Bytes",
+ "run_attempt": 2,
+ "jobs": [
+  {
+   "name": "build / Configure Workflow",
+   "conclusion": "success"
+  },
+  {
+   "name": "build / Compile and Check (Merge Ref)",
+   "conclusion": "success"
+  },
+  {
+   "name": "build / Load Test Catalog",
+   "conclusion": "success"
+  },
+  {
+   "name": "build / JUnit tests Java 17 (new)",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / JUnit tests Java 25 (new)",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / JUnit tests Java 17",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / JUnit tests Java 17 (flaky)",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / JUnit tests Java 25",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / JUnit tests Java 25 (flaky)",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / API Checker Java 25",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / CI checks completed",
+   "conclusion": "failure"
+  },
+  {
+   "name": "build / Collate Test Catalog",
+   "conclusion": "skipped"
+  },
+  {
+   "name": "build / Update Test Catalog",
+   "conclusion": "skipped"
+  }
+ ]
+}

@@ -283,6 +283,13 @@ an evaluation replays from the recordings for free, changed cases are the only o
 and an old result can be reproduced after the code moves on. A repeat index in the hash lets
 repeated runs make genuinely fresh calls.
 
+CI replays a slice of the real evaluation too: `tests/fixtures/replay/` holds six redacted dev cases
+and the 25 model calls recorded when B1 and B2 were evaluated on them, and `tests/test_replay.py`
+replays both systems with no API key and checks every answer, quote count, token count and cost
+against the original result files. A changed prompt or tool misses the recordings and fails the
+test; a change to parsing, verification or scoring shows up as a different outcome
+(`scripts/make_replay_fixture.py` rebuilds the fixture).
+
 </details>
 
 ### Memory: hybrid search over past failures (B3)
@@ -479,7 +486,7 @@ prompt version) are environment variables prefixed `TRIAGEBENCH_`, e.g.
 
 ## Tests and CI
 
-`python -m pytest -q` runs **41 tests** in a few seconds, and CI runs them on every push with ruff
+`python -m pytest -q` runs **44 tests** in a few seconds, and CI runs them on every push with ruff
 and `mypy --strict`. No test calls a paid API.
 
 | What | How |
@@ -491,6 +498,7 @@ and `mypy --strict`. No test calls a paid API.
 | MCP | 6 of the 7 tools return exactly what the direct call returns (the seventh needs the database) |
 | Leakage | against a real pgvector database: no graded case or same-run case is ever retrievable; HNSW = exact search |
 | Data | the PR diff stops at the tested commit (the leak's regression test) |
+| Recorded evaluation | B1 and B2 replayed on 6 real dev cases from 25 recorded model calls; every outcome and the metrics match the original result files |
 
 ## Project layout
 
@@ -513,7 +521,7 @@ data/                    cases, labels, review flags, repo list, licences
 results/                 one JSON file per evaluation run
 docs/                    RESULTS · labelling guide · design notes · learning log · figures
 scripts/                 setup, comparisons, figures, one-off fixes
-tests/                   41 tests
+tests/                   44 tests (+ a small recorded-evaluation fixture)
 ```
 
 ## Limitations and next steps

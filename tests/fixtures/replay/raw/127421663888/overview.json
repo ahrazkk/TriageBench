@@ -1,0 +1,79 @@
+{
+ "run_name": "CI",
+ "display_title": "chore: update dependency fs-teardown to ^0.3.0 - autoclosed",
+ "run_attempt": 1,
+ "jobs": [
+  {
+   "name": "Test Types",
+   "conclusion": "success"
+  },
+  {
+   "name": "Verify Files",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test (ubuntu-latest, 26.x)",
+   "conclusion": "failure"
+  },
+  {
+   "name": "Test (ubuntu-latest, 20.x)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test (ubuntu-latest, 22.x)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Browser Test",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test (ubuntu-latest, 24.x)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test (windows-latest, lts/*)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test (ubuntu-latest, 20.19.0)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test pnpm Type Support",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test (ubuntu-latest, 24.x, --experimental-transform-types)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test Package Managers / build-tarball",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test (macOS-latest, lts/*)",
+   "conclusion": "cancelled"
+  },
+  {
+   "name": "Test Package Managers / yarn-v1-install",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test Package Managers / yarn-install",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test Package Managers / npm-install",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test Package Managers / bun-install",
+   "conclusion": "success"
+  },
+  {
+   "name": "Test Package Managers / pnpm-install",
+   "conclusion": "success"
+  }
+ ]
+}

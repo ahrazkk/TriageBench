@@ -1,0 +1,11 @@
+{
+ "run_name": "Check release notes",
+ "display_title": "fix: UI: query tree view sends each leaf node's query twice",
+ "run_attempt": 1,
+ "jobs": [
+  {
+   "name": "check",
+   "conclusion": "failure"
+  }
+ ]
+}

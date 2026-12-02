@@ -1,0 +1,14 @@
+{
+ "kind": "commit",
+ "message": "MINOR: cover Bytes.toString printable range boundaries\n\nAdd assertions for space/tilde kept as-is and the bytes just outside\nthat range escaped as \\xHH, as requested in review.",
+ "total_files": 1,
+ "files": [
+  {
+   "filename": "clients/src/test/java/org/apache/kafka/common/utils/BytesTest.java",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -125,5 +125,8 @@ public void toStringEscapesNonPrintableCharacters() {\n         assertEquals(\"\\\\x00\\\\x05\\\\xFF\", Bytes.wrap(new byte[]{0x00, 0x05, (byte) 0xFF}).toString());\n         // mix of printable and escaped\n         assertEquals(\"A\\\\x0AB\", Bytes.wrap(new byte[]{'A', '\\n', 'B'}).toString());\n+        // printable range boundaries (space and tilde kept; just outside escaped)\n+        assertEquals(\" ~\", Bytes.wrap(new byte[]{0x20, 0x7E}).toString());\n+        assertEquals(\"\\\\x1F\\\\x7F\\\\x80\", Bytes.wrap(new byte[]{0x1F, 0x7F, (byte) 0x80}).toString());\n     }\n }"
+  }
+ ]
+}

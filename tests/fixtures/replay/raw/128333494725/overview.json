@@ -1,0 +1,11 @@
+{
+ "run_name": "Trivy Security Scan",
+ "display_title": "perf(logger): build default log line without fmt.Sprintf",
+ "run_attempt": 1,
+ "jobs": [
+  {
+   "name": "Trivy Security Scan",
+   "conclusion": "failure"
+  }
+ ]
+}

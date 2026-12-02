@@ -1,0 +1,47 @@
+{
+ "run_name": "CI",
+ "display_title": "perf: defer `net use` until a UNC path is resolved on Windows",
+ "run_attempt": 1,
+ "jobs": [
+  {
+   "name": "Get changed files",
+   "conclusion": "success"
+  },
+  {
+   "name": "Lint: node-24, ubuntu-latest",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build&Test: node-20, ubuntu-latest",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build&Test: node-24, macos-latest",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build&Test: node-22, ubuntu-latest",
+   "conclusion": "failure"
+  },
+  {
+   "name": "Build&Test: node-24, windows-latest",
+   "conclusion": "failure"
+  },
+  {
+   "name": "Build&Test: node-24, ubuntu-latest",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build&Test: node-26, ubuntu-latest",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build & Test Failed",
+   "conclusion": "success"
+  },
+  {
+   "name": "Build & Test Passed or Skipped",
+   "conclusion": "skipped"
+  }
+ ]
+}

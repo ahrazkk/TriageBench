@@ -1,0 +1,167 @@
+{
+ "default_branch": "main",
+ "runs": [
+  {
+   "run_id": 42211932627,
+   "branch": "main",
+   "event": "push",
+   "sha": "a579e352a6",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-06T11:40:04Z",
+   "failed_jobs": [
+    "Build&Test: node-20, ubuntu-latest",
+    "Build&Test: node-24, windows-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41977655844,
+   "branch": "main",
+   "event": "push",
+   "sha": "483512809b",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T06:01:23Z"
+  },
+  {
+   "run_id": 41977172644,
+   "branch": "main",
+   "event": "push",
+   "sha": "47321be084",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T05:56:47Z",
+   "failed_jobs": [
+    "Build&Test: node-20, ubuntu-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41975377151,
+   "branch": "main",
+   "event": "push",
+   "sha": "aacc63febf",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T05:39:24Z",
+   "failed_jobs": [
+    "Build&Test: node-26, ubuntu-latest",
+    "Build&Test: node-24, macos-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41975141860,
+   "branch": "main",
+   "event": "push",
+   "sha": "0fd9a29f57",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T05:37:04Z",
+   "failed_jobs": [
+    "Build&Test: node-24, windows-latest",
+    "Build&Test: node-24, ubuntu-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41973818135,
+   "branch": "main",
+   "event": "push",
+   "sha": "eab1dc2752",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T05:24:27Z",
+   "failed_jobs": [
+    "Build&Test: node-24, windows-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41970380924,
+   "branch": "main",
+   "event": "push",
+   "sha": "a27039101e",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T04:51:36Z",
+   "failed_jobs": [
+    "Build&Test: node-24, windows-latest"
+   ],
+   "same_job_failed": false
+  },
+  {
+   "run_id": 41963152935,
+   "branch": "main",
+   "event": "push",
+   "sha": "7139ef35cf",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T03:41:25Z"
+  },
+  {
+   "run_id": 41962900327,
+   "branch": "main",
+   "event": "push",
+   "sha": "c7551501e0",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "created_at": "2026-11-05T03:38:53Z"
+  },
+  {
+   "run_id": 41830115144,
+   "branch": "main",
+   "event": "push",
+   "sha": "1f60d62b83",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-04T12:32:12Z"
+  },
+  {
+   "run_id": 41829737235,
+   "branch": "main",
+   "event": "push",
+   "sha": "7a425e8781",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "created_at": "2026-11-04T12:29:38Z"
+  },
+  {
+   "run_id": 41796250931,
+   "branch": "main",
+   "event": "push",
+   "sha": "0fdd81e946",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-04T08:00:47Z"
+  },
+  {
+   "run_id": 41794874293,
+   "branch": "main",
+   "event": "push",
+   "sha": "8069835ac3",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-04T07:48:55Z"
+  },
+  {
+   "run_id": 41774164067,
+   "branch": "main",
+   "event": "push",
+   "sha": "95c2daf135",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "created_at": "2026-11-04T04:35:48Z"
+  },
+  {
+   "run_id": 41400796130,
+   "branch": "main",
+   "event": "push",
+   "sha": "b3cb0575af",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "created_at": "2026-11-02T06:34:47Z"
+  }
+ ]
+}

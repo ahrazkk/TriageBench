@@ -8,12 +8,14 @@
 | `data/labels.jsonl` | Two labels per case, a root-cause sentence and evidence line numbers. **Drafted by an AI model (Claude) for this project and not yet human-verified** (`ai_drafted: true, verified: false`). | This project |
 | `data/label_flags.jsonl` | Notes from AI reviewers on disputed labels, quoting a few log lines. | This project (quotes: see below) |
 | `results/*.json` | Every evaluation run: settings, metrics and each system's answer, including short verbatim quotes of log lines used as evidence. | This project (quotes: see below) |
+| `tests/fixtures/replay/` | A test fixture for six dev cases (Apache-2.0 and MIT projects): their redacted job logs and snapshot files, and the model calls recorded when B1 and B2 were evaluated on them, so CI can replay a real evaluation. | Logs: the projects' CI output (see below); recordings: this project |
 
 ## What it does not contain
 
 Raw job logs, diffs, commit messages and recorded model prompts stay local (`data/raw/` and
-`cassettes/` are git-ignored). Logs were redacted (emails and token-shaped strings) before being
-stored, even locally.
+`cassettes/` are git-ignored), except for the six cases in the replay fixture above. Logs were
+redacted (emails and token-shaped strings) before being stored, even locally; the fixture's side
+files were also scrubbed of email addresses.
 
 ## Sources
 

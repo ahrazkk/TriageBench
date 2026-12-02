@@ -28,5 +28,5 @@ jobs:
         run: uv run ruff check src tests && uv run ruff format --check src tests
       - name: Types (mypy --strict)
         run: uv run mypy
-      - name: Tests (verifier, reducer, stats, FakeLLM agent, MCP contract, pgvector leakage)
+      - name: Tests (verifier, reducer, stats, FakeLLM agent, MCP contract, pgvector leakage, recorded-eval replay)
         run: uv run python -m pytest -q

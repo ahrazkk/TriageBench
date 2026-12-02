@@ -57,7 +57,8 @@ nohup.out
 # ---- TriageBench data: raw logs and caches never go in git ----
 data/raw/
 .cache/
-cassettes/*.tmp
+/cassettes/*.tmp
 
 # ---- Local replay cache of model calls (contains prompts + log excerpts) ----
-cassettes/
+# Anchored, so the small committed replay set in tests/fixtures/replay/cassettes/ stays tracked.
+/cassettes/

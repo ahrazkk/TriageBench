@@ -1,0 +1,21 @@
+{
+ "kind": "commit",
+ "message": "perf(logger): build default log line without fmt.Sprintf",
+ "total_files": 2,
+ "files": [
+  {
+   "filename": "logger.go",
+   "status": "modified",
+   "additions": 52,
+   "deletions": 9,
+   "patch": "@@ -9,7 +9,9 @@ import (\n \t\"io\"\n \t\"net/http\"\n \t\"os\"\n+\t\"strconv\"\n \t\"time\"\n+\t\"unicode/utf8\"\n \n \t\"github.com/mattn/go-isatty\"\n )\n@@ -182,15 +184,56 @@ var defaultLogFormatter = func(param LogFormatterParams) string {\n \t\tparam.Latency = param.Latency.Truncate(time.Microsecond * 10)\n \t}\n \n-\treturn fmt.Sprintf(\"[GIN] %v |%s %3d %s|%s %8v %s| %15s |%s %-7s %s %#v\\n%s\",\n-\t\tparam.TimeStamp.Format(\"2006/01/02 - 15:04:05\"),\n-\t\tstatusColor, param.StatusCode, resetColor,\n-\t\tlatencyColor, param.Latency, resetColor,\n-\t\tparam.ClientIP,\n-\t\tmethodColor, param.Method, resetColor,\n-\t\tparam.Path,\n-\t\tparam.ErrorMessage,\n-\t)\n+\t// Built by hand instead of fmt.Sprintf to cut per-request allocations;\n+\t// the output matches \"[GIN] %v |%s %3d %s|%s %8v %s| %15s |%s %-7s %s %#v\\n%s\".\n+\tbuf := make([]byte, 0, 256)\n+\tbuf = append(buf, \"[GIN] \"...)\n+\tbuf = param.TimeStamp.AppendFormat(buf, \"2006/01/02 - 15:04:05\")\n+\tbuf = append(buf, \" |\"...)\n+\tbuf = append(buf, statusColor...)\n+\tbuf = append(buf, ' ')\n+\tvar num [20]byte\n+\tstatus := strconv.AppendInt(num[:0], int64(param.StatusCode), 10)\n+\tfor i := len(status); i < 3; i++ {\n+\t\tbuf = append(buf, ' ')\n+\t}\n+\tbuf = append(buf, status...)\n+\tbuf = append(buf, ' ')\n+\tbuf = append(buf, resetColor...)\n+\tbuf = append(buf, '|')\n+\tbuf = append(buf, latencyColor...)\n+\tbuf = append(buf, ' ')\n+\tbuf = appendPadded(buf, param.Latency.String(), 8, false)\n+\tbuf = append(buf, ' ')\n+\tbuf = append(buf, resetColor...)\n+\tbuf = append(buf, \"| \"...)\n+\tbuf = appendPadded(buf, param."
+  },
+  {
+   "filename": "logger_test.go",
+   "status": "modified",
+   "additions": 41,
+   "deletions": 0,
+   "patch": "@@ -284,6 +284,47 @@ func TestDefaultLogFormatter(t *testing.T) {\n \tassert.Equal(t, \"[GIN] 2018/12/07 - 09:11:42 |\\x1b[97;42m 200 \\x1b[0m|\\x1b[97;41m 2743h29m0s \\x1b[0m|     20.20.20.20 |\\x1b[97;44m GET     \\x1b[0m \\\"/\\\"\\n\", defaultLogFormatter(termTrueLongDurationParam))\n }\n \n+func TestDefaultLogFormatterPadding(t *testing.T) {\n+\ttimeStamp := time.Unix(1544173902, 0).UTC()\n+\n+\t// Padding counts runes (\"\u00b5s\"), long fields are not truncated, and the path is Go-quoted.\n+\tparam := LogFormatterParams{\n+\t\tTimeStamp:    timeStamp,\n+\t\tStatusCode:   404,\n+\t\tLatency:      25 * time.Microsecond,\n+\t\tClientIP:     \"::1\",\n+\t\tMethod:       http.MethodOptions,\n+\t\tPath:         \"/caf\\u00e9/\\\"q\\\"\",\n+\t\tErrorMessage: \"Error #01: not found\\n\",\n+\t}\n+\tassert.Equal(t, \"[GIN] 2018/12/07 - 09:11:42 | 404 |     25\\u00b5s |             ::1 | OPTIONS  \\\"/caf\\u00e9/\\\\\\\"q\\\\\\\"\\\"\\nError #01: not found\\n\", defaultLogFormatter(param))\n+\n+\tparam = LogFormatterParams{\n+\t\tTimeStamp:  timeStamp,\n+\t\tStatusCode: 0,\n+\t\tLatency:    1500 * time.Microsecond,\n+\t\tClientIP:   \"2001:db8:85a3::8a2e:370:7334\",\n+\t\tMethod:     \"PROPFIND\",\n+\t\tPath:       \"/a\\tb\\x00\",\n+\t}\n+\tassert.Equal(t, \"[GIN] 2018/12/07 - 09:11:42 |   0 |    1.5ms | 2001:db8:85a3::8a2e:370:7334 | PROPFIND  \\\"/a\\\\tb\\\\x00\\\"\\n\", defaultLogFormatter(param))\n+}\n+\n+func BenchmarkDefaultLogFormatter(b *testing.B) {\n+\tparam := LogFormatterParams{\n+\t\tTimeStamp:  time.Now(),\n+\t\tStatusCode: http.StatusOK,\n+\t\tLatency:    1234567 * time.Nanosecond,\n+\t\tClientIP:   \"192.168"
+  }
+ ]
+}

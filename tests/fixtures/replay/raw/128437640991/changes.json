@@ -1,0 +1,14 @@
+{
+ "kind": "commit",
+ "message": "perf: defer `net use` until a UNC path is resolved on Windows",
+ "total_files": 1,
+ "files": [
+  {
+   "filename": "packages/vite/src/node/utils.ts",
+   "status": "modified",
+   "additions": 43,
+   "deletions": 22,
+   "patch": "@@ -721,34 +721,69 @@ export async function recursiveReaddir(dir: string): Promise<string[]> {\n   return files.flat(1)\n }\n \n-// `fs.realpathSync.native` resolves differently in Windows network drive,\n-// causing file read errors. skip for now.\n+// `fs.realpathSync.native` resolves mapped Windows network drives into UNC\n+// paths, causing file read errors. so the UNC paths are mapped back into\n+// drive letters. `net use` is run lazily when a network path is first\n+// resolved to avoid spawning processes for local-drive-only projects.\n // https://github.com/nodejs/node/issues/37737\n export let safeRealpathSync:\n   | typeof windowsSafeRealPathSync\n+  | typeof windowsMappedRealpathSync\n   | typeof fs.realpathSync.native = isWindows\n   ? windowsSafeRealPathSync\n   : fs.realpathSync.native\n \n // Based on https://github.com/larrybahr/windows-network-drive\n // MIT License, Copyright (c) 2017 Larry Bahr\n const windowsNetworkMap = new Map()\n-function windowsMappedRealpathSync(path: string) {\n+const parseNetUseRE = /^\\w* +(\\w:) +([^ ]+)\\s/\n+\n+// `idle`: `net use` is not started yet\n+// `pending`: `net use` is running, or has failed\n+// `done`: the `net use` output is parsed into `windowsNetworkMap`\n+let windowsNetUseState: 'idle' | 'pending' | 'done' = 'idle'\n+\n+function windowsMappedRealpathSync(path: string): string {\n   const realPath = fs.realpathSync.native(path)\n-  if (realPath.startsWith('\\\\\\\\')) {\n+  if (!realPath.startsWith('\\\\\\\\')) {\n+    // local path, `fs.realpathSync.nativ"
+  }
+ ]
+}

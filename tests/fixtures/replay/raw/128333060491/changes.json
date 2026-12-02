@@ -1,0 +1,28 @@
+{
+ "kind": "commit",
+ "message": "Add an error code for the overload overlap check limit",
+ "total_files": 3,
+ "files": [
+  {
+   "filename": "docs/source/error_code_list.rst",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -1386,6 +1386,17 @@ to the line with the string literal:\n    dict_of_typx = {'str_or_none': TypeForm(str | None)}\n    list_of_typx: list[TypeForm] = [dict_of_typx['str_or_none']]  # type: ignore[maybe-unrecognized-str-typeform]\n \n+.. _code-performance-limit:\n+\n+Checks skipped for performance reasons [performance-limit]\n+---------------------------------------------------------\n+\n+Mypy reports this error when it limits or skip checks to avoid excessive type\n+checking time. As a result, some errors may go undetected.\n+\n+For example, when a function has 50 or more ``@overload`` variants, mypy limits\n+the number of variants it compares for overlap.\n+\n .. _code-misc:\n \n Miscellaneous checks [misc]"
+  },
+  {
+   "filename": "mypy/errorcodes.py",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -284,6 +284,10 @@ def __hash__(self) -> int:\n # Syntax errors are often blocking.\n SYNTAX: Final = ErrorCode(\"syntax\", \"Report syntax errors\", \"General\")\n \n+PERFORMANCE_LIMIT: Final = ErrorCode(\n+    \"performance-limit\", \"Warn about checks skipped for performance reasons\", \"General\"\n+)\n+\n # This is a catch-all for remaining uncategorized errors.\n MISC: Final = ErrorCode(\"misc\", \"Miscellaneous other checks\", \"General\")\n "
+  },
+  {
+   "filename": "mypy/message_registry.py",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -108,7 +108,8 @@ def with_additional_msg(self, info: str) -> ErrorMessage:\n )\n MULTIPLE_OVERLOADS_REQUIRED: Final = ErrorMessage(\"Single overload definition, multiple required\")\n TOO_MANY_OVERLOADS: Final = ErrorMessage(\n-    \"Not all overload combinations were checked for overlap because there were too many\"\n+    \"Not all overload combinations were checked for overlap because there were too many\",\n+    codes.PERFORMANCE_LIMIT,\n )\n READ_ONLY_PROPERTY_OVERRIDES_READ_WRITE: Final = ErrorMessage(\n     \"Read-only property cannot override read-write property\""
+  }
+ ]
+}
